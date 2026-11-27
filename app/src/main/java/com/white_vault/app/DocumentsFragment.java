@@ -1,5 +1,6 @@
 package com.white_vault.app;
 
+import android.content.Context;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -7,58 +8,81 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link DocumentsFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.google.android.material.card.MaterialCardView;
+import com.white_vault.app.data_base.DataBase;
+import com.white_vault.app.data_base.DataBaseOperator;
+import com.white_vault.app.data_base.Document;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class DocumentsFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    Context context;
+    private final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
+    LinearLayout document_container;
+    ImageButton add_button;
+    DataBase db = DataBaseOperator.getDatabase();
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public DocumentsFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment DocumentsFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static DocumentsFragment newInstance(String param1, String param2) {
-        DocumentsFragment fragment = new DocumentsFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+
+        View view = inflater.inflate(R.layout.fragment_documents, container, false);
+
+        document_container = view.findViewById(R.id.document_container);
+        add_button = view.findViewById(R.id.add_document);
+
+        context = getContext();
+
+        loadDocuments();
+
+        return view;
     }
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_documents, container, false);
+    public void addCard(LinearLayout container, int iconResId, String identifier, String file_name, String date) {
+
+        View cardView = LayoutInflater.from(context).inflate(R.layout.item_document, container, false);
+        MaterialCardView card = cardView.findViewById(R.id.document_card);
+
+        ImageView icon = cardView.findViewById(R.id.document_icon);
+        TextView nameView = cardView.findViewById(R.id.document_name);
+        TextView dateView = cardView.findViewById(R.id.document_date);
+
+        icon.setImageResource(iconResId);
+        nameView.setText(file_name);
+        dateView.setText(date);
+
+        card.setOnClickListener(v -> {
+            fetchDocumentDetails(identifier);
+        });
+
+        container.addView(cardView);
+    }
+
+    private void loadDocuments() {
+
+        databaseExecutor.execute(() -> {
+            List<Document> documents = db.documentDao().getAllDocuments();
+            requireActivity().runOnUiThread(() -> {
+                document_container.removeAllViews();
+
+                for (Document document : documents) {
+                    addCard(
+                            document_container,
+                            R.drawable.icon_key,
+                            document.identifier,
+                            document.document_name,
+                            document.date
+                    );
+                }
+            });
+        });
     }
 }

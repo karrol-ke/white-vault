@@ -41,9 +41,7 @@ public class PasswordsFragment extends Fragment {
     DataBase db = DataBaseOperator.getDatabase();
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for context fragment
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
 
         View view = inflater.inflate(R.layout.fragment_passwords, container, false);
 
@@ -132,13 +130,6 @@ public class PasswordsFragment extends Fragment {
         });
 
         container.addView(cardView);
-    }
-
-
-    // dp → px
-    private int dpToPx(Context context, int dp) {
-
-        return (int) (dp * context.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     private void showPasswordDetails(Password password) {
