@@ -83,7 +83,7 @@ public class DocumentsFragment extends Fragment {
                             pendingFilename = NewFileName.getText().toString().trim();
                             pendingDescription = NewDescription.getText().toString().trim();
 
-                            filePicker.launch(new String[]{"*/*"});
+                            filePicker.launch(new String[]{"application/pdf"});
 
                         }).setNegativeButton("Cancel", null).create();
 
