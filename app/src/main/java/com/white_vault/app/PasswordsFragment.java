@@ -102,8 +102,8 @@ public class PasswordsFragment extends Fragment {
 
                 dialog.show();
 
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#2d6a4f"));
-                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#b31237"));
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#80fe80"));
+                dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#ff746c"));
             }
         });
 
@@ -161,7 +161,7 @@ public class PasswordsFragment extends Fragment {
 
                     new AlertDialog.Builder(context)
                             .setTitle("Delete Password")
-                            .setMessage("Are you sure you want to delete context password?")
+                            .setMessage("Are you sure you want to delete context password ?")
                             .setPositiveButton("Delete", (d, w) -> {
                                 deletePassword(password.identifier);
                             })
@@ -169,9 +169,9 @@ public class PasswordsFragment extends Fragment {
                 }).create();
 
         dialog.show();
-        //dialog.getWindow().setBackgroundDrawableResource(R.drawable.home_page_bar);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#2d6a4f"));
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#b31237"));
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#80fe80"));
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#ff746c"));
 
     }
 

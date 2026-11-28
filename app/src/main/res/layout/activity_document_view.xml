@@ -17,8 +17,8 @@
         android:layout_height="50dp"
         android:gravity="center"
         android:text="Page 1 / 1"
-        android:textColor="#F5F5F5"
-        android:textSize="15sp"/>
+        android:textSize="15sp"
+        style="@style/TEXT"/>
 
 
     <!-- PDF page -->
