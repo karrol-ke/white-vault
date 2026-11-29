@@ -94,13 +94,13 @@ public class ImagesFragment extends Fragment {
             Document document = db.documentDao().getValue(identifier);
             requireActivity().runOnUiThread(() -> {
                 if (document != null) {
-                    showDocumentDetails(document);
+                    showImageDetails(document);
                 }
             });
         });
     }
 
-    private void showDocumentDetails(Document document){
+    private void showImageDetails(Document document){
 
         View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_show_document, null);
 
