@@ -15,11 +15,11 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.material.card.MaterialCardView;
 import com.white_vault.app.data_base.DataBase;
 import com.white_vault.app.data_base.DataBaseOperator;
-import com.white_vault.app.data_base.Document;
 import com.white_vault.app.data_base.Image;
 
 import java.util.List;
@@ -91,29 +91,27 @@ public class ImagesFragment extends Fragment {
     private void fetchImageDetails(String identifier) {
 
         databaseExecutor.execute(() -> {
-            Document document = db.documentDao().getValue(identifier);
+            Image image = db.imageDao().getImage(identifier);
             requireActivity().runOnUiThread(() -> {
-                if (document != null) {
-                    showImageDetails(document);
+                if (image != null) {
+                    showImageDetails(image);
                 }
             });
         });
     }
 
-    private void showImageDetails(Document document){
+    private void showImageDetails(Image image){
 
-        View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_show_document, null);
+        View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_show_image, null);
 
         TextView nameView = dialogView.findViewById(R.id.nameView);
         TextView dateView = dialogView.findViewById(R.id.dateView);
-        TextView descriptionView = dialogView.findViewById(R.id.descriptionView);
 
-        nameView.setText("File Name :" + document.document_name);
-        dateView.setText("Date :" + document.date);
-        descriptionView.setText("Decription :" + document.description);
+        nameView.setText("File Name :" + image.name);
+        dateView.setText("Date :" + image.date);
 
         TextView title = new TextView(requireContext());
-        title.setText("Document Details");
+        title.setText("Image Details");
         title.setTextSize(20);
         title.setPadding(50, 40, 30, 20);
 
@@ -121,17 +119,17 @@ public class ImagesFragment extends Fragment {
                 .setCustomTitle(title)
                 .setView(dialogView)
                 .setPositiveButton("Open", (dialogInterface, which) -> {
-                    Intent intent = new Intent(context, DocumentViewActivity.class);
-                    intent.putExtra("id", document.identifier);
+                    Intent intent = new Intent(context, ImageViewActivity.class);
+                    intent.putExtra("id", image.identifier);
                     startActivity(intent);
                 })
                 .setNegativeButton("Delete", (dialogInterface, which) -> {
 
                     new AlertDialog.Builder(context)
-                            .setTitle("Delete Document")
-                            .setMessage("Are you sure you want to delete context document ?")
+                            .setTitle("Delete Image")
+                            .setMessage("Are you sure you want to delete context image ?")
                             .setPositiveButton("Delete", (d, w) -> {
-                                deleteDocument(document.identifier);
+                                deleteImage(image.identifier);
                             })
                             .setNegativeButton("Cancel", null).show();
                 }).create();
@@ -141,5 +139,15 @@ public class ImagesFragment extends Fragment {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#80ef80"));
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#ff746c"));
 
+    }
+
+    private void deleteImage(String identifier) {
+        databaseExecutor.execute(() -> {
+            db.imageDao().deleteImage(identifier);
+            requireActivity().runOnUiThread(() -> {
+                loadImages();
+                Toast.makeText(context, "Image deleted", Toast.LENGTH_SHORT).show();
+            });
+        });
     }
 }
