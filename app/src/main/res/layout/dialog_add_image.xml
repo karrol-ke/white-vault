@@ -14,15 +14,4 @@
         android:textColorHint="#9D9D9D"
         style="@style/EDIT_TEXT"/>
 
-    <EditText
-        android:id="@+id/new_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Description (Optional)"
-        android:inputType="textCapSentences"
-        android:minLines="2"
-        android:gravity="top"
-        android:textColorHint="#9D9D9D"
-        style="@style/EDIT_TEXT"/>
-
 </LinearLayout>

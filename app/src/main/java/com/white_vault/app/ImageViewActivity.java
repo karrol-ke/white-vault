@@ -37,7 +37,7 @@ public class ImageViewActivity extends AppCompatActivity {
         image_view = findViewById(R.id.imageView);
 
         db = DataBaseOperator.getDatabase();
-        identifier = getIntent().getStringExtra("identifier");
+        identifier = getIntent().getStringExtra("id");
 
         loadImage(identifier);
     }
