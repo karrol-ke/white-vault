@@ -13,7 +13,7 @@
         android:id="@+id/navigation_images"
         android:icon="@drawable/icon_image_folder"/>
 
-    <item android:title="Settings"
+    <!-- <item android:title="Settings"
         android:id="@+id/navigation_settings"
-        android:icon="@drawable/icon_settings"/>
+        android:icon="@drawable/icon_settings"/> -->
 </menu>

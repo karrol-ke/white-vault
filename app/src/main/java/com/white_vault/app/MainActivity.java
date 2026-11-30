@@ -82,8 +82,8 @@ public class MainActivity extends AppCompatActivity implements DefaultLifecycleO
                 FragmentView(new DocumentsFragment());
             }else if (item.getItemId() == R.id.navigation_images){
                 FragmentView(new ImagesFragment());
-            }else if (item.getItemId() == R.id.navigation_settings){
-                FragmentView(new SettingsFragment());
+            //}else if (item.getItemId() == R.id.navigation_settings){
+                //FragmentView(new SettingsFragment());
             }
 
             return true;
