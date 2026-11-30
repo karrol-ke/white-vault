@@ -107,7 +107,7 @@ public class MainActivity extends AppCompatActivity implements DefaultLifecycleO
         TextView version_name = dialogView.findViewById(R.id.version_name);
         TextView version_info = dialogView.findViewById(R.id.version_info);
 
-        version_name.setText("White Vault :" + v);
+        version_name.setText("White Vault " + v);
         version_info.setText(info);
 
         new AlertDialog.Builder(this).setTitle("Update Available").setView(dialogView)
