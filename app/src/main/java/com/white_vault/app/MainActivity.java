@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -26,6 +28,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.TestOnly;
 
 import java.util.Objects;
 
@@ -98,23 +101,16 @@ public class MainActivity extends AppCompatActivity implements DefaultLifecycleO
     }
 
     private void showUpdateAvailable(String v, String info) {
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(dpToPx(this, 20), 0, dpToPx(this, 20), 0);
 
-        TextView versionName = new TextView(this);
-        versionName.setText("White Vault v" +v);
-        versionName.setTextColor(Color.WHITE);
-        versionName.setTextSize(25);
+        View dialogView = LayoutInflater.from(MainActivity.this).inflate(R.layout.dialog_update, null);
 
-        TextView infoView = new TextView(this);
-        infoView.setText(info);
-        infoView.setTextSize(16);
+        TextView version_name = dialogView.findViewById(R.id.version_name);
+        TextView version_info = dialogView.findViewById(R.id.version_info);
 
-        layout.addView(versionName);
-        layout.addView(infoView);
+        version_name.setText("White Vault :" + v);
+        version_info.setText(info);
 
-        new AlertDialog.Builder(this).setTitle("Update Available").setView(layout)
+        new AlertDialog.Builder(this).setTitle("Update Available").setView(dialogView)
                 .setPositiveButton("Update", (dialog, which) -> {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(releases_url));
                     startActivity(intent);

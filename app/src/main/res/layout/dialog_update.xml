@@ -8,6 +8,7 @@
     android:paddingEnd="20dp">
 
     <TextView
+        android:id="@+id/version_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="30dp"
@@ -15,6 +16,7 @@
         style="@style/TEXT"/>
 
     <TextView
+        android:id="@+id/version_info"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="15dp"
