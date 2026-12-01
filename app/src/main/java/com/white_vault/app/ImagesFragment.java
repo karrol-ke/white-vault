@@ -25,7 +25,6 @@ import android.widget.Toast;
 import com.google.android.material.card.MaterialCardView;
 import com.white_vault.app.data_base.DataBase;
 import com.white_vault.app.data_base.DataBaseOperator;
-import com.white_vault.app.data_base.Document;
 import com.white_vault.app.data_base.Image;
 
 import java.security.SecureRandom;
