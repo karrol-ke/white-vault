@@ -18,16 +18,10 @@
             android:name=".ImageViewActivity"
             android:exported="false" />
         <activity
-            android:name=".ImageActivity"
-            android:exported="false" />
-        <activity
             android:name=".ShareActivity"
             android:exported="false" />
         <activity
             android:name=".DocumentViewActivity"
-            android:exported="false" />
-        <activity
-            android:name=".DocumentActivity"
             android:exported="false" />
         <activity
             android:name=".UserActivity"
