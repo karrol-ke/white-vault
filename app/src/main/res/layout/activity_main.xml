@@ -23,7 +23,7 @@
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/navigation_bar"
             android:layout_width="match_parent"
-            android:layout_height="75dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/home_page_bar"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="15dp"
